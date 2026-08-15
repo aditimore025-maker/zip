@@ -1,0 +1,49 @@
+APP_NAME="Student Management Board API"
+APP_ENV=local
+APP_KEY=base64:yx/4BYbugNo8YLMmAgtYGPizqa6ASRoUi8ZnYR9wwKI=
+APP_DEBUG=true
+APP_URL=http://localhost:8000
+
+LOG_CHANNEL=stack
+LOG_LEVEL=debug
+
+CACHE_STORE=file
+QUEUE_CONNECTION=sync
+
+# -----------------------------------------------------------------------
+# Database (Supabase-hosted Postgres — see backend_details.md §2)
+# Project ref: yphafnnptmcwevdocirc, region ap-south-1.
+# DB_PASSWORD is intentionally still blank — fill it in once you have the
+# real Supabase database password. Never commit this file (it's in .gitignore).
+# -----------------------------------------------------------------------
+DB_CONNECTION=pgsql
+
+# Runtime queries -> transaction-mode pooler (port 6543).
+DATABASE_URL=postgresql://postgres.yphafnnptmcwevdocirc:Aaryanile%403112@aws-0-ap-south-1.pooler.supabase.com:6543/postgres
+DB_HOST=aws-0-ap-south-1.pooler.supabase.com
+DB_PORT=6543
+DB_DATABASE=postgres
+DB_USERNAME=postgres.yphafnnptmcwevdocirc
+DB_PASSWORD=Aaryanile@3112
+DB_SSLMODE=require
+
+# Migrations only (php artisan migrate) -> session-mode pooler (port 5432).
+DIRECT_URL=postgresql://postgres.yphafnnptmcwevdocirc:Aaryanile%403112@aws-0-ap-south-1.pooler.supabase.com:5432/postgres
+DB_MIGRATIONS_HOST=aws-0-ap-south-1.pooler.supabase.com
+DB_MIGRATIONS_PORT=5432
+
+# -----------------------------------------------------------------------
+# Auth
+# -----------------------------------------------------------------------
+JWT_SECRET=5b035d86f2080226fb79c7f442995a92355dadbf38ddc56257f463ffc8fd41da
+JWT_TTL=720
+
+# First admin login (backend_details.md §9). Change this after first login.
+ADMIN_SEED_USERNAME=admin
+ADMIN_SEED_PASSWORD=admin123
+ADMIN_SEED_FULL_NAME=Administrator
+
+# -----------------------------------------------------------------------
+# CORS — the frontend is static HTML with no fixed origin (backend_details.md §7).
+# -----------------------------------------------------------------------
+CORS_ALLOWED_ORIGINS=*

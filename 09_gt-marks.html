@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        GT Upload Marks
+    </title>
+
+
+    <!-- GOOGLE FONT -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+
+    <!-- FONT AWESOME -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+    <!-- PANEL CSS -->
+<link rel="stylesheet" href="16_panel.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+                        MAIN PANEL
+===================================================== -->
+
+<div class="panel">
+
+
+    <!-- =================================================
+                        SIDEBAR
+    ================================================== -->
+
+    <aside class="sidebar">
+
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-icon">
+
+                <i class="fa-solid fa-laptop-code"></i>
+
+            </div>
+
+        </div>
+
+
+        <h2>
+            Ganishka Technology
+        </h2>
+
+
+        <p>
+            Admin Panel
+        </p>
+
+
+        <ul class="sidebar-menu">
+
+
+            <!-- DASHBOARD -->
+
+            <li
+                onclick="window.location.href='06_gt-dashboard.html'">
+
+                <i class="fa-solid fa-house"></i>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </li>
+
+
+            <!-- STUDENTS -->
+
+            <li
+                onclick="window.location.href='07_gt-students.html'">
+
+                <i class="fa-solid fa-user-graduate"></i>
+
+                <span>
+                    Students
+                </span>
+
+            </li>
+            <!-- ATTENDANCE -->
+
+<li onclick="goToPage('11_gt-attendance.html')">
+
+    <i class="fa-solid fa-calendar-check"></i>
+
+    <span>
+        Attendance
+    </span>
+
+</li>
+
+
+            <!-- ASSIGNMENTS -->
+
+           <li
+    onclick="window.location.href='08_gt-assignments.html'">
+
+    <i class="fa-solid fa-list-check"></i>
+
+    <span>
+        Assignments
+    </span>
+
+</li>
+
+
+            <!-- MARKS -->
+
+            <li class="active">
+
+                <i class="fa-solid fa-pen-to-square"></i>
+
+                <span>
+                    Upload Marks
+                </span>
+
+            </li>
+
+
+            <!-- RESULTS -->
+
+            <li
+                onclick="window.location.href='10_gt-results.html'">
+
+                <i class="fa-solid fa-chart-column"></i>
+
+                <span>
+                    Results
+                </span>
+
+            </li>
+
+
+            <!-- MAIN DASHBOARD -->
+
+            <li
+                onclick="window.location.href='04_dashboard.html'">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                <span>
+                    Main Dashboard
+                </span>
+
+            </li>
+
+
+        </ul>
+
+
+        <!-- LOGOUT -->
+
+        <div class="sidebar-logout">
+
+            <button onclick="logout()">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =================================================
+                        CONTENT
+    ================================================== -->
+
+    <main class="content">
+
+
+        <!-- =================================================
+                        TOP HEADER
+        ================================================== -->
+
+        <div class="top">
+
+
+            <div class="top-title">
+
+                <span>
+                    GANISHKA TECHNOLOGY
+                </span>
+
+                <h1>
+                    Upload Marks
+                </h1>
+
+                <p>
+                    Add and manage student academic marks.
+                </p>
+
+            </div>
+
+
+            <div class="top-admin">
+
+
+                <div>
+
+                    <small>
+                        Welcome
+                    </small>
+
+                    <strong id="gtAdminName">
+                        Administrator
+                    </strong>
+
+                </div>
+
+
+                <div class="top-admin-icon">
+
+                    <i class="fa-solid fa-user-shield"></i>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+                    MARKS FORM
+        ================================================== -->
+
+        <div class="form-box">
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        STUDENT PERFORMANCE
+                    </span>
+
+                    <h2 id="marksFormTitle">
+                        Upload Student Marks
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <form id="marksForm">
+
+
+                <div class="form-grid">
+
+
+                    <!-- STUDENT -->
+
+                    <div class="form-group">
+
+                        <label for="marksStudent">
+
+                            Student
+
+                        </label>
+
+
+                        <select
+                            id="marksStudent"
+                            required>
+
+
+                            <option value="">
+
+                                Select Student
+
+                            </option>
+
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- WORK -->
+
+                    <div class="form-group">
+
+                        <label for="marksWork">
+
+                            Assignment / Project
+
+                        </label>
+
+
+                        <select
+                            id="marksWork"
+                            required>
+
+
+                            <option value="">
+
+                                Select Assignment / Project
+
+                            </option>
+
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- OBTAINED MARKS -->
+
+                    <div class="form-group">
+
+                        <label for="obtainedMarks">
+
+                            Obtained Marks
+
+                        </label>
+
+
+                        <input
+                            type="number"
+                            id="obtainedMarks"
+                            placeholder="Enter obtained marks"
+                            min="0"
+                            required>
+
+                    </div>
+
+
+
+                    <!-- TOTAL MARKS -->
+
+                    <div class="form-group">
+
+                        <label for="totalMarks">
+
+                            Total Marks
+
+                        </label>
+
+
+                        <input
+                            type="number"
+                            id="totalMarks"
+                            placeholder="Example: 100"
+                            min="1"
+                            required>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- BUTTONS -->
+
+                <div class="form-buttons">
+
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                        id="marksSubmitBtn">
+
+
+                        <i class="fa-solid fa-plus"></i>
+
+
+                        <span>
+                            Upload Marks
+                        </span>
+
+
+                    </button>
+
+
+
+                    <button
+                        type="button"
+                        class="secondary-btn"
+                        id="marksResetBtn">
+
+
+                        <i class="fa-solid fa-rotate-left"></i>
+
+
+                        Reset
+
+
+                    </button>
+
+
+                </div>
+
+
+            </form>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+                    MARKS TABLE
+        ================================================== -->
+
+        <div class="table-box">
+
+
+            <div class="table-header">
+
+
+                <div>
+
+                    <span class="section-label">
+                        MARKS RECORD
+                    </span>
+
+                    <h2>
+                        Student Marks
+                    </h2>
+
+                </div>
+
+
+                <div class="search-wrapper">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+
+                    <input
+                        type="text"
+                        id="marksSearch"
+                        placeholder="Search student or assignment...">
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="table-responsive">
+
+
+                <table>
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Student ID
+                            </th>
+
+                            <th>
+                                Student Name
+                            </th>
+
+                            <th>
+                                Work
+                            </th>
+
+                            <th>
+                                Marks
+                            </th>
+
+                            <th>
+                                Percentage
+                            </th>
+
+                            <th>
+                                Grade
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="marksTable">
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+            <div
+                id="marksEmpty"
+                class="empty-message">
+
+
+                <i class="fa-solid fa-pen-to-square"></i>
+
+                <p>
+                    No marks uploaded yet.
+                </p>
+
+                <span>
+                    Upload marks using the form above.
+                </span>
+
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =====================================================
+                    JAVASCRIPT
+===================================================== -->
+
+<script src="17_script.js"></script>
+
+
+<script>
+
+
+/* =========================================
+            LOGIN CHECK
+========================================= */
+
+
+if (
+
+    !localStorage.getItem(
+        "authToken"
+    )
+
+) {
+
+    window.location.href =
+        "01_index.html";
+
+}
+
+
+
+/* =========================================
+            ADMIN NAME
+========================================= */
+
+
+const adminName =
+
+    localStorage.getItem(
+        "adminName"
+    );
+
+
+if (adminName) {
+
+
+    const adminElement =
+
+        document.getElementById(
+            "gtAdminName"
+        );
+
+
+    if (adminElement) {
+
+        adminElement.textContent =
+            adminName;
+
+    }
+
+}
+
+
+
+/* =========================================
+                LOGOUT
+========================================= */
+
+
+function logout() {
+
+
+    localStorage.removeItem(
+        "authToken"
+    );
+
+
+    localStorage.removeItem(
+        "adminName"
+    );
+
+
+    window.location.href =
+        "01_index.html";
+
+}
+
+
+
+/* =========================================
+          MARKS VARIABLES
+========================================= */
+
+
+let editingMarksId = null;
+
+
+
+/* =========================================
+          GET STUDENTS
+========================================= */
+
+
+let gtStudentsCache = [];
+
+
+async function getStudentsForMarks() {
+
+
+    const response =
+
+        await authFetch(
+            "/api/orgs/gt/students?limit=1000"
+        );
+
+
+    if (!response.ok) {
+
+        return [];
+
+    }
+
+
+    gtStudentsCache =
+
+        unwrapList(
+            await response.json()
+        );
+
+
+    return gtStudentsCache;
+
+}
+
+
+
+/* =========================================
+              GET ASSESSMENTS
+
+    NOTE: the backend merges Assignments + Marks + the
+    never-shipped Projects concept into one gt_assessments
+    resource (backend_details.md section 8). There is no
+    separate "work" list to attach marks to any more — this
+    page now browses existing assessment records (of either
+    type) and edits their marks directly. Percentage and
+    grade are computed server-side on every record, never
+    recalculated here.
+========================================= */
+
+
+let gtAssessmentsCache = [];
+
+
+async function getGTAssessments() {
+
+
+    const response =
+
+        await authFetch(
+            "/api/orgs/gt/assessments"
+        );
+
+
+    if (!response.ok) {
+
+        return [];
+
+    }
+
+
+    gtAssessmentsCache =
+
+        unwrapList(
+            await response.json()
+        );
+
+
+    return gtAssessmentsCache;
+
+}
+
+
+
+/* =========================================
+        LOAD STUDENTS IN SELECT
+========================================= */
+
+
+function loadMarksStudents() {
+
+
+    const studentSelect =
+
+        document.getElementById(
+            "marksStudent"
+        );
+
+
+    if (!studentSelect) {
+
+        return;
+
+    }
+
+
+    const students =
+        gtStudentsCache;
+
+
+    studentSelect.innerHTML = `
+
+        <option value="">
+
+            Select Student
+
+        </option>
+
+    `;
+
+
+    students.forEach(
+
+        function(student) {
+
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+
+            option.value =
+                student.id;
+
+
+            option.textContent =
+
+                student.display_id +
+
+                " - " +
+
+                student.name;
+
+
+            studentSelect.appendChild(
+                option
+            );
+
+        }
+
+    );
+
+}
+
+
+
+/* =========================================
+        LOAD ASSESSMENTS (ASSIGNMENTS / PROJECTS)
+========================================= */
+
+
+function loadMarksWork() {
+
+
+    const workSelect =
+
+        document.getElementById(
+            "marksWork"
+        );
+
+
+    if (!workSelect) {
+
+        return;
+
+    }
+
+
+    const work =
+        gtAssessmentsCache;
+
+
+    workSelect.innerHTML = `
+
+        <option value="">
+
+            Select Assignment / Project
+
+        </option>
+
+    `;
+
+
+    work.forEach(
+
+        function(item) {
+
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+
+            option.value =
+                item.id;
+
+
+            option.textContent =
+
+                item.type +
+
+                " - " +
+
+                item.name;
+
+
+            workSelect.appendChild(
+                option
+            );
+
+        }
+
+    );
+
+}
+
+
+
+/* =========================================
+        INITIALIZE MARKS PAGE
+========================================= */
+
+
+async function initializeMarksPage() {
+
+
+    const marksForm =
+
+        document.getElementById(
+            "marksForm"
+        );
+
+
+    const resetButton =
+
+        document.getElementById(
+            "marksResetBtn"
+        );
+
+
+    const searchInput =
+
+        document.getElementById(
+            "marksSearch"
+        );
+
+
+    await getStudentsForMarks();
+
+    await getGTAssessments();
+
+
+    loadMarksStudents();
+
+
+    loadMarksWork();
+
+
+    renderMarks();
+
+
+
+    if (marksForm) {
+
+
+        marksForm.addEventListener(
+
+            "submit",
+
+            handleMarksSubmit
+
+        );
+
+    }
+
+
+
+    if (resetButton) {
+
+
+        resetButton.addEventListener(
+
+            "click",
+
+            resetMarksForm
+
+        );
+
+    }
+
+
+
+    if (searchInput) {
+
+
+        searchInput.addEventListener(
+
+            "input",
+
+            function() {
+
+
+                renderMarks(
+
+                    searchInput.value
+
+                );
+
+            }
+
+        );
+
+    }
+
+}
+
+
+
+/* =========================================
+          ADD / UPDATE MARKS
+========================================= */
+
+
+async function handleMarksSubmit(
+    event
+) {
+
+
+    event.preventDefault();
+
+
+
+    const studentId =
+
+        document.getElementById(
+            "marksStudent"
+        ).value;
+
+
+
+    const workId =
+
+        document.getElementById(
+            "marksWork"
+        ).value;
+
+
+
+    const obtained =
+
+        Number(
+
+            document.getElementById(
+                "obtainedMarks"
+            ).value
+
+        );
+
+
+
+    const total =
+
+        Number(
+
+            document.getElementById(
+                "totalMarks"
+            ).value
+
+        );
+
+
+
+    if (
+
+        !workId ||
+
+        isNaN(obtained) ||
+
+        isNaN(total)
+
+    ) {
+
+
+        alert(
+
+            "Please fill all marks details."
+
+        );
+
+
+        return;
+
+    }
+
+
+
+    if (
+
+        obtained < 0 ||
+
+        total <= 0 ||
+
+        obtained > total
+
+    ) {
+
+
+        alert(
+
+            "Please enter valid marks."
+
+        );
+
+
+        return;
+
+    }
+
+
+
+    const selectedWork =
+
+        gtAssessmentsCache.find(
+
+            function(item) {
+
+                return (
+
+                    item.id ===
+                    workId
+
+                );
+
+            }
+
+        );
+
+
+
+    if (
+
+        !selectedWork
+
+    ) {
+
+
+        alert(
+
+            "Assignment / Project not found."
+
+        );
+
+
+        return;
+
+    }
+
+
+
+    if (
+
+        studentId &&
+
+        studentId !==
+        selectedWork.student_id
+
+    ) {
+
+
+        alert(
+
+            "The selected student does not match the student on this assignment / project record."
+
+        );
+
+
+        return;
+
+    }
+
+
+
+    /*
+    NOTE: total_marks and obtained_marks are the only
+    fields changing here — type, name, subject_id and
+    remark are kept as they were on the existing record.
+    Percentage and grade are computed server-side, never
+    here.
+    */
+
+
+    const payload = {
+
+        student_id:
+            selectedWork.student_id,
+
+        type:
+            selectedWork.type,
+
+        name:
+            selectedWork.name,
+
+        subject_id:
+            selectedWork.subject_id,
+
+        total_marks:
+            total,
+
+        obtained_marks:
+            obtained,
+
+        remark:
+            selectedWork.remark
+
+    };
+
+
+
+    const response =
+
+        await authFetch(
+
+            "/api/orgs/gt/assessments/" +
+            workId,
+
+            {
+
+                method:
+                    "PUT",
+
+                body:
+                    payload
+
+            }
+
+        );
+
+
+
+    if (!response.ok) {
+
+        alert(
+
+            await getErrorDetail(
+
+                response,
+
+                "Unable to save marks."
+
+            )
+
+        );
+
+
+        return;
+
+    }
+
+
+
+    alert(
+
+        "Marks saved successfully!"
+
+    );
+
+
+
+    resetMarksForm();
+
+
+    await getGTAssessments();
+
+    loadMarksWork();
+
+    renderMarks();
+
+}
+
+
+
+/* =========================================
+              RENDER MARKS
+========================================= */
+
+
+function renderMarks(
+
+    searchTerm = ""
+
+) {
+
+
+    const table =
+
+        document.getElementById(
+            "marksTable"
+        );
+
+
+    const empty =
+
+        document.getElementById(
+            "marksEmpty"
+        );
+
+
+    if (!table) {
+
+        return;
+
+    }
+
+
+
+    const students =
+        gtStudentsCache;
+
+
+    const marks =
+        gtAssessmentsCache;
+
+
+
+    const search =
+
+        searchTerm
+        .toLowerCase()
+        .trim();
+
+
+
+    const filteredMarks =
+
+        marks.filter(
+
+            function(mark) {
+
+
+                const student =
+
+                    students.find(
+
+                        function(item) {
+
+                            return (
+
+                                item.id ===
+                                mark.student_id
+
+                            );
+
+                        }
+
+                    );
+
+
+
+                if (
+
+                    !student
+
+                ) {
+
+                    return false;
+
+                }
+
+
+
+                const studentText =
+
+                    student.display_id +
+
+                    " " +
+
+                    student.name;
+
+
+
+                const workText =
+
+                    mark.type +
+
+                    " " +
+
+                    mark.name;
+
+
+
+                return (
+
+                    studentText
+                    .toLowerCase()
+                    .includes(search)
+
+                    ||
+
+                    workText
+                    .toLowerCase()
+                    .includes(search)
+
+                );
+
+            }
+
+        );
+
+
+
+    table.innerHTML = "";
+
+
+
+    if (
+
+        filteredMarks.length === 0
+
+    ) {
+
+
+        if (empty) {
+
+            empty.style.display =
+                "block";
+
+        }
+
+
+        return;
+
+    }
+
+
+
+    if (empty) {
+
+        empty.style.display =
+            "none";
+
+    }
+
+
+
+    filteredMarks.forEach(
+
+        function(mark) {
+
+
+            const student =
+
+                students.find(
+
+                    function(item) {
+
+                        return (
+
+                            item.id ===
+                            mark.student_id
+
+                        );
+
+                    }
+
+                );
+
+
+
+            const row =
+
+                document.createElement(
+                    "tr"
+                );
+
+
+
+            row.innerHTML = `
+
+                <td>
+
+                    ${student
+                        ? escapeHTML(
+                            student.display_id
+                        )
+                        : "-"
+                    }
+
+                </td>
+
+
+                <td>
+
+                    ${student
+                        ? escapeHTML(
+                            student.name
+                        )
+                        : "-"
+                    }
+
+                </td>
+
+
+                <td>
+
+                    ${escapeHTML(
+                        mark.type +
+                        " - " +
+                        mark.name
+                    )}
+
+                </td>
+
+
+                <td>
+
+                    ${mark.obtained_marks}
+
+                    /
+
+                    ${mark.total_marks}
+
+                </td>
+
+
+                <td>
+
+                    ${Number(mark.percentage).toFixed(2)}%
+
+                </td>
+
+
+                <td>
+
+                    <strong>
+
+                        ${mark.grade}
+
+                    </strong>
+
+                </td>
+
+
+                <td>
+
+
+                    <button
+
+                        class="edit-btn"
+
+                        onclick="editGTMarks('${mark.id}')">
+
+
+                        <i class="fa-solid fa-pen"></i>
+
+
+                    </button>
+
+
+
+                    <button
+
+                        class="delete-btn"
+
+                        onclick="deleteGTMarks('${mark.id}')">
+
+
+                        <i class="fa-solid fa-trash"></i>
+
+
+                    </button>
+
+
+                </td>
+
+            `;
+
+
+
+            table.appendChild(
+                row
+            );
+
+        }
+
+    );
+
+}
+
+
+
+/* =========================================
+                EDIT MARKS
+========================================= */
+
+
+function editGTMarks(
+    marksId
+) {
+
+
+    const marks =
+        gtAssessmentsCache;
+
+
+
+    const mark =
+
+        marks.find(
+
+            function(item) {
+
+                return (
+
+                    item.id ===
+                    marksId
+
+                );
+
+            }
+
+        );
+
+
+
+    if (!mark) {
+
+        return;
+
+    }
+
+
+
+    document.getElementById(
+        "marksStudent"
+    ).value =
+
+        mark.student_id;
+
+
+
+    document.getElementById(
+        "marksWork"
+    ).value =
+
+        mark.id;
+
+
+
+    document.getElementById(
+        "obtainedMarks"
+    ).value =
+
+        mark.obtained_marks;
+
+
+
+    document.getElementById(
+        "totalMarks"
+    ).value =
+
+        mark.total_marks;
+
+
+
+    editingMarksId =
+        marksId;
+
+
+
+    document.getElementById(
+        "marksFormTitle"
+    ).textContent =
+
+        "Update Student Marks";
+
+
+
+    document.getElementById(
+        "marksSubmitBtn"
+    ).innerHTML = `
+
+        <i class="fa-solid fa-pen-to-square"></i>
+
+        <span>
+            Update Marks
+        </span>
+
+    `;
+
+
+
+    document
+    .querySelector(".form-box")
+    ?.scrollIntoView({
+
+        behavior:
+            "smooth"
+
+    });
+
+}
+
+
+
+/* =========================================
+              DELETE MARKS
+========================================= */
+
+
+async function deleteGTMarks(
+    marksId
+) {
+
+
+    const confirmation =
+
+        confirm(
+
+            "Are you sure you want to delete this assignment / project record?"
+
+        );
+
+
+
+    if (!confirmation) {
+
+        return;
+
+    }
+
+
+
+    const response =
+
+        await authFetch(
+
+            "/api/orgs/gt/assessments/" +
+            marksId,
+
+            {
+
+                method:
+                    "DELETE"
+
+            }
+
+        );
+
+
+
+    if (!response.ok) {
+
+        alert(
+
+            await getErrorDetail(
+
+                response,
+
+                "Unable to delete this record."
+
+            )
+
+        );
+
+
+        return;
+
+    }
+
+
+
+    await getGTAssessments();
+
+    loadMarksWork();
+
+    renderMarks();
+
+
+
+    alert(
+
+        "Record deleted successfully!"
+
+    );
+
+}
+
+
+
+/* =========================================
+              RESET MARKS FORM
+========================================= */
+
+
+function resetMarksForm() {
+
+
+    const form =
+
+        document.getElementById(
+            "marksForm"
+        );
+
+
+    if (form) {
+
+        form.reset();
+
+    }
+
+
+
+    editingMarksId =
+        null;
+
+
+
+    document.getElementById(
+        "marksFormTitle"
+    ).textContent =
+
+        "Upload Student Marks";
+
+
+
+    document.getElementById(
+        "marksSubmitBtn"
+    ).innerHTML = `
+
+        <i class="fa-solid fa-plus"></i>
+
+        <span>
+            Upload Marks
+        </span>
+
+    `;
+
+}
+
+
+
+/* =========================================
+              ESCAPE HTML
+========================================= */
+
+
+function escapeHTML(
+    value
+) {
+
+
+    const div =
+
+        document.createElement(
+            "div"
+        );
+
+
+    div.textContent =
+        value;
+
+
+    return div.innerHTML;
+
+}
+
+
+
+/* =========================================
+              INITIALIZE
+========================================= */
+
+
+initializeMarksPage();
+
+
+</script>
+
+
+</body>
+
+</html>

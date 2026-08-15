@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GT Students | Student Management Board</title>
+
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+    <!-- Common CSS -->
+
+    <link rel="stylesheet"
+          href="16_panel.css">
+
+</head>
+
+
+<body>
+
+
+<div class="panel">
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+
+        <div class="sidebar-logo">
+
+            <div class="sidebar-logo-icon">
+
+                <i class="fa-solid fa-laptop-code"></i>
+
+            </div>
+
+        </div>
+
+
+        <h2>
+
+            Ganishka<br>
+
+            Technology
+
+        </h2>
+
+
+        <p>
+            Admin Panel
+        </p>
+
+
+
+        <ul class="sidebar-menu">
+
+
+            <!-- DASHBOARD -->
+
+            <li onclick="goToPage('06_gt-dashboard.html')">
+
+                <i class="fa-solid fa-house"></i>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </li>
+
+
+
+            <!-- STUDENTS -->
+
+            <li class="active">
+
+                <i class="fa-solid fa-user-graduate"></i>
+
+                <span>
+                    Students
+                </span>
+
+            </li>
+
+            
+<!-- ATTENDANCE -->
+
+<li onclick="goToPage('11_gt-attendance.html')">
+
+    <i class="fa-solid fa-calendar-check"></i>
+
+    <span>
+        Attendance
+    </span>
+
+</li>
+
+
+
+            <!-- ASSIGNMENTS -->
+
+            <li onclick="goToPage('08_gt-assignments.html')">
+
+                <i class="fa-solid fa-list-check"></i>
+
+                <span>
+                    Assignments
+                </span>
+
+            </li>
+
+
+
+            <!-- UPLOAD MARKS -->
+
+            <li onclick="goToPage('09_gt-marks.html')">
+
+                <i class="fa-solid fa-pen-to-square"></i>
+
+                <span>
+                    Upload Marks
+                </span>
+
+            </li>
+
+
+
+            <!-- RESULTS -->
+
+            <li onclick="goToPage('10_gt-results.html')">
+
+                <i class="fa-solid fa-chart-column"></i>
+
+                <span>
+                    Results
+                </span>
+
+            </li>
+
+
+
+            <!-- MAIN DASHBOARD -->
+
+            <li onclick="goToPage('04_dashboard.html')">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                <span>
+                    Main Dashboard
+                </span>
+
+            </li>
+
+
+        </ul>
+
+
+
+        <!-- LOGOUT -->
+
+        <div class="sidebar-logout">
+
+            <button onclick="logout()">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="content">
+
+
+        <!-- TOP -->
+
+        <div class="top">
+
+
+            <div class="top-title">
+
+
+                <span>
+                    GANISHKA TECHNOLOGY
+                </span>
+
+
+                <h1>
+                    Student Management
+                </h1>
+
+
+                <p>
+                    Manage technology students and their course details.
+                </p>
+
+
+            </div>
+
+
+
+            <!-- ADMIN -->
+
+            <div class="top-admin">
+
+
+                <div>
+
+                    <small>
+                        Welcome
+                    </small>
+
+
+                    <strong id="gtAdminName">
+                        Administrator
+                    </strong>
+
+                </div>
+
+
+                <div class="top-admin-icon">
+
+                    <i class="fa-solid fa-user-shield"></i>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ================= ADD STUDENT ================= -->
+
+        <div class="form-box">
+
+
+            <div class="section-heading">
+
+
+                <div>
+
+
+                    <span class="section-label">
+                        STUDENT MANAGEMENT
+                    </span>
+
+
+                    <h2 id="formTitle">
+                        Add New Student
+                    </h2>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <form id="studentForm">
+
+
+                <div class="form-grid">
+
+
+                    <!-- NAME -->
+
+                    <div class="form-group">
+                        <label>
+                            Student Name
+                        </label>
+                         <input
+
+                            type="text"
+
+                            id="studentName"
+
+                            placeholder="Enter student name"
+
+                            required>
+                    </div>
+
+
+
+                    <!-- BATCH -->
+
+                    <div class="form-group">
+
+
+                        <label>
+                            Batch
+                        </label>
+
+
+                        <input
+
+                            type="text"
+
+                            id="studentBatch"
+
+                            placeholder="Example: A-2026"
+
+                            required>
+
+
+                    </div>
+
+
+
+                    <!-- COURSE -->
+
+                    <div class="form-group">
+
+
+                        <label>
+                            Course
+                        </label>
+
+
+                        <select
+
+                            id="studentCourse"
+
+                            required>
+
+
+                            <option value="">
+
+                                Select Course
+
+                            </option>
+
+
+                        </select>
+
+
+                    </div>
+
+
+
+                    <!-- DURATION -->
+
+                    <div class="form-group">
+
+
+                        <label>
+                            Course Duration
+                        </label>
+
+
+                        <select
+
+                            id="studentDuration"
+
+                            required>
+
+
+                            <option value="">
+
+                                Select Duration
+
+                            </option>
+
+
+                            <option value="3 Months">
+
+                                3 Months
+
+                            </option>
+
+
+                            <option value="6 Months">
+
+                                6 Months
+
+                            </option>
+
+
+                            <option value="1 Year">
+
+                                1 Year
+
+                            </option>
+
+
+                        </select>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- BUTTONS -->
+
+                <div class="form-buttons">
+
+
+                    <button
+
+                        type="submit"
+
+                        class="primary-btn"
+
+                        id="submitBtn">
+
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+                        Add Student
+
+
+                    </button>
+
+
+
+                    <button
+
+                        type="reset"
+
+                        class="secondary-btn"
+
+                        onclick="resetForm()">
+
+
+                        <i class="fa-solid fa-rotate-left"></i>
+
+                        Reset
+
+
+                    </button>
+
+
+                </div>
+
+
+            </form>
+
+
+        </div>
+
+
+
+        <!-- ================= STUDENT LIST ================= -->
+
+        <div class="table-box">
+
+
+            <div class="table-header">
+
+
+                <div>
+
+
+                    <span class="section-label">
+                        GT STUDENTS
+                    </span>
+
+
+                    <h2>
+                        Technology Student List
+                    </h2>
+
+
+                </div>
+
+
+
+                <!-- SEARCH -->
+
+                <div class="search-wrapper">
+
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+
+                    <input
+
+                        type="text"
+
+                        id="searchStudent"
+
+                        placeholder="Search ID, name, batch or course...">
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- TABLE -->
+
+            <div class="table-responsive">
+
+
+                <table>
+
+
+                    <thead>
+
+
+                        <tr>
+
+
+                            <th>
+                                Student ID
+                            </th>
+
+
+                            <th>
+                                Name
+                            </th>
+
+
+                            <th>
+                                Batch
+                            </th>
+
+
+                            <th>
+                                Course
+                            </th>
+
+
+                            <th>
+                                Duration
+                            </th>
+
+
+                            <th>
+                                Action
+                            </th>
+
+
+                        </tr>
+
+
+                    </thead>
+
+
+
+                    <tbody id="studentTable">
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+
+</div>
+
+
+
+<script src="17_script.js"></script>
+
+
+<script>
+
+
+/* ================= LOGIN CHECK ================= */
+
+if (!localStorage.getItem("authToken")) {
+
+    window.location.href = "01_index.html";
+
+}
+
+
+
+/* ================= NAVIGATION ================= */
+
+function goToPage(page) {
+
+    window.location.href = page;
+
+}
+
+
+
+/* ================= STUDENT CACHE ================= */
+
+let gtStudentsCache = [];
+
+
+
+/* ================= GET STUDENTS ================= */
+
+async function getGTStudents() {
+
+    const response =
+
+        await authFetch(
+
+            "/api/orgs/gt/students?limit=1000"
+
+        );
+
+
+    if (!response.ok) {
+
+        alert(
+
+            await getErrorDetail(
+
+                response,
+
+                "Unable to load students."
+
+            )
+
+        );
+
+
+        return [];
+
+    }
+
+
+    gtStudentsCache =
+
+        unwrapList(
+            await response.json()
+        );
+
+
+    return gtStudentsCache;
+
+}
+
+
+
+/* ================= GET COURSES ================= */
+
+let gtCoursesCache = [];
+
+
+async function getGTCourses() {
+
+    const response =
+
+        await authFetch(
+
+            "/api/orgs/gt/courses"
+
+        );
+
+
+    if (!response.ok) {
+
+        return [];
+
+    }
+
+
+    gtCoursesCache =
+
+        unwrapList(
+            await response.json()
+        );
+
+
+    return gtCoursesCache;
+
+}
+
+
+
+/* ================= POPULATE COURSE OPTIONS ================= */
+
+function populateCourseOptions() {
+
+    const select =
+
+        document.getElementById(
+
+            "studentCourse"
+
+        );
+
+    if (!select) {
+
+        return;
+
+    }
+
+
+    select.innerHTML = `
+
+        <option value="">
+
+            Select Course
+
+        </option>
+
+    `;
+
+
+    gtCoursesCache.forEach(
+
+        function(course) {
+
+            const option =
+
+                document.createElement(
+                    "option"
+                );
+
+            option.value =
+
+                course.id;
+
+            option.textContent =
+
+                course.name;
+
+            select.appendChild(
+                option
+            );
+
+        }
+
+    );
+
+}
+
+
+
+/* ================= EDIT ID ================= */
+
+let editingStudentId = null;
+
+
+
+/* ================= DISPLAY STUDENTS ================= */
+
+function displayStudents(search = "") {
+
+
+    const students =
+
+        gtStudentsCache;
+
+
+    const table =
+
+        document.getElementById(
+
+            "studentTable"
+
+        );
+
+
+    table.innerHTML = "";
+
+
+
+    const filteredStudents =
+
+        students.filter(function(student) {
+
+
+            const text =
+
+                (
+
+                    student.display_id +
+
+                    " " +
+
+                    student.name +
+
+                    " " +
+
+                    student.batch +
+
+                    " " +
+
+                    student.course_id +
+
+                    " " +
+
+                    student.duration
+
+                )
+
+                .toLowerCase();
+
+
+            return text.includes(
+
+                search.toLowerCase()
+
+            );
+
+        });
+
+
+
+    if (
+
+        filteredStudents.length === 0
+
+    ) {
+
+
+        table.innerHTML = `
+
+            <tr>
+
+                <td colspan="6">
+
+                    No students found.
+
+                </td>
+
+            </tr>
+
+        `;
+
+
+        return;
+
+    }
+
+
+
+    filteredStudents.forEach(function(student) {
+
+
+        const row =
+
+            document.createElement("tr");
+
+
+        row.innerHTML = `
+
+
+            <td>
+
+                ${student.display_id}
+
+            </td>
+
+
+            <td>
+
+                ${student.name}
+
+            </td>
+
+
+            <td>
+
+                ${student.batch}
+
+            </td>
+
+
+            <td>
+
+                ${(student.course && student.course.name) || student.course_id}
+
+            </td>
+
+
+            <td>
+
+                ${student.duration}
+
+            </td>
+
+
+            <td>
+
+
+                <button
+
+                    class="edit-btn"
+
+                    onclick="editStudent('${student.id}')">
+
+
+                    <i class="fa-solid fa-pen"></i>
+
+
+                </button>
+
+
+
+                <button
+
+                    class="delete-btn"
+
+                    onclick="deleteStudent('${student.id}')">
+
+
+                    <i class="fa-solid fa-trash"></i>
+
+
+                </button>
+
+
+            </td>
+
+
+        `;
+
+
+        table.appendChild(row);
+
+
+    });
+
+}
+
+
+
+/* ================= ADD / UPDATE ================= */
+
+document
+
+.getElementById("studentForm")
+
+.addEventListener(
+
+    "submit",
+
+    async function(event) {
+
+
+        event.preventDefault();
+
+
+
+        const name =
+
+            document.getElementById(
+
+                "studentName"
+
+            ).value.trim();
+
+
+
+        const batch =
+
+            document.getElementById(
+
+                "studentBatch"
+
+            ).value.trim();
+
+
+
+        const course =
+
+            document.getElementById(
+
+                "studentCourse"
+
+            ).value;
+
+
+
+        const duration =
+
+            document.getElementById(
+
+                "studentDuration"
+
+            ).value;
+
+
+
+        const payload = {
+
+            name:
+                name,
+
+            batch:
+                batch,
+
+            course_id:
+                Number(course),
+
+            duration:
+                duration
+
+        };
+
+
+
+        /* UPDATE */
+
+
+        if (
+
+            editingStudentId
+
+        ) {
+
+
+            const response =
+
+                await authFetch(
+
+                    "/api/orgs/gt/students/" +
+
+                    editingStudentId,
+
+                    {
+
+                        method:
+                            "PUT",
+
+                        body:
+                            payload
+
+                    }
+
+                );
+
+
+            if (!response.ok) {
+
+                alert(
+
+                    await getErrorDetail(
+
+                        response,
+
+                        "Unable to update student."
+
+                    )
+
+                );
+
+
+                return;
+
+            }
+
+
+            alert(
+
+                "Student updated successfully!"
+
+            );
+
+
+        }
+
+
+        /* ADD */
+
+
+        else {
+
+
+            const response =
+
+                await authFetch(
+
+                    "/api/orgs/gt/students",
+
+                    {
+
+                        method:
+                            "POST",
+
+                        body:
+                            payload
+
+                    }
+
+                );
+
+
+            if (!response.ok) {
+
+                alert(
+
+                    await getErrorDetail(
+
+                        response,
+
+                        "Unable to add student."
+
+                    )
+
+                );
+
+
+                return;
+
+            }
+
+
+            alert(
+
+                "Student added successfully!"
+
+            );
+
+        }
+
+
+
+        resetForm();
+
+        await getGTStudents();
+
+        displayStudents();
+
+    }
+
+);
+
+
+
+/* ================= EDIT ================= */
+
+function editStudent(id) {
+
+
+    const students =
+
+        gtStudentsCache;
+
+
+
+    const student =
+
+        students.find(
+
+            function(item) {
+
+
+                return (
+
+                    item.id ===
+
+                    id
+
+                );
+
+            }
+
+        );
+
+
+
+    if (!student) {
+
+        return;
+
+    }
+
+
+
+    editingStudentId =
+
+        id;
+
+
+
+    document.getElementById(
+
+        "studentName"
+
+    ).value =
+
+        student.name;
+
+
+
+    document.getElementById(
+
+        "studentBatch"
+
+    ).value =
+
+        student.batch;
+
+
+
+    document.getElementById(
+
+        "studentCourse"
+
+    ).value =
+
+        (student.course && student.course.id) ||
+        student.course_id;
+
+
+
+    document.getElementById(
+
+        "studentDuration"
+
+    ).value =
+
+        student.duration;
+
+
+
+    document.getElementById(
+
+        "formTitle"
+
+    ).textContent =
+
+        "Update Student";
+
+
+
+    document.getElementById(
+
+        "submitBtn"
+
+    ).innerHTML = `
+
+        <i class="fa-solid fa-save"></i>
+
+        Update Student
+
+    `;
+
+
+}
+
+
+
+/* ================= DELETE ================= */
+
+async function deleteStudent(id) {
+
+
+    if (
+
+        !confirm(
+
+            "Are you sure you want to delete this student?"
+
+        )
+
+    ) {
+
+        return;
+
+    }
+
+
+
+    /*
+    NOTE: cascading delete of this student's attendance and
+    assessment records now happens server-side
+    (backend_details.md section 3) — no client-side cleanup
+    is needed here.
+    */
+
+
+    const response =
+
+        await authFetch(
+
+            "/api/orgs/gt/students/" +
+
+            id,
+
+            {
+
+                method:
+                    "DELETE"
+
+            }
+
+        );
+
+
+
+    if (!response.ok) {
+
+        alert(
+
+            await getErrorDetail(
+
+                response,
+
+                "Unable to delete student."
+
+            )
+
+        );
+
+
+        return;
+
+    }
+
+
+
+    await getGTStudents();
+
+    displayStudents();
+
+
+}
+
+
+
+/* ================= RESET ================= */
+
+function resetForm() {
+
+
+    editingStudentId =
+
+        null;
+
+
+
+    document
+
+    .getElementById(
+
+        "studentForm"
+
+    )
+
+    .reset();
+
+
+
+    document.getElementById(
+
+        "formTitle"
+
+    ).textContent =
+
+        "Add New Student";
+
+
+
+    document.getElementById(
+
+        "submitBtn"
+
+    ).innerHTML = `
+
+        <i class="fa-solid fa-user-plus"></i>
+
+        Add Student
+
+    `;
+
+}
+
+
+
+/* ================= SEARCH ================= */
+
+document
+
+.getElementById(
+
+    "searchStudent"
+
+)
+
+.addEventListener(
+
+    "input",
+
+    function() {
+
+
+        displayStudents(
+
+            this.value
+
+        );
+
+
+    }
+
+);
+
+
+
+/* ================= ADMIN ================= */
+
+const adminName =
+
+    localStorage.getItem(
+
+        "adminName"
+
+    );
+
+
+
+if (adminName) {
+
+
+    document.getElementById(
+
+        "gtAdminName"
+
+    ).textContent =
+
+        adminName;
+
+}
+
+
+
+/* ================= LOGOUT ================= */
+
+function logout() {
+
+
+    localStorage.removeItem(
+
+        "authToken"
+
+    );
+
+
+    localStorage.removeItem(
+
+        "adminName"
+
+    );
+
+
+    window.location.href =
+
+        "01_index.html";
+
+}
+
+
+
+/* ================= INITIALIZE ================= */
+
+(async function initializeGTStudentsPage() {
+
+    await getGTStudents();
+
+    await getGTCourses();
+
+    populateCourseOptions();
+
+    displayStudents();
+
+})();
+
+
+</script>
+
+
+</body>
+
+</html>
